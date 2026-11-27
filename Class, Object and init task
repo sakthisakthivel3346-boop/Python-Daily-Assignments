@@ -1,0 +1,64 @@
+class laptop:
+    def __init__(self, brand, processor, ram, storage):
+        self.brand = brand
+        self.processor = processor
+        self.ram = ram
+        self.storage = storage
+
+    def display(self):
+        print("laptop brand: ", self.brand)
+        print("processor: ", self.processor)
+        print("ram: ", self.ram)
+        print("storage: ", self.storage)
+
+
+class product:
+    def __init__(self, id, name, quantity, price ):
+        self.id = id
+        self.name = name
+        self.quantity = quantity
+        self.price = price
+
+    def display(self):
+        print("product id: ", self.id)
+        print("name: ", self.name)
+        print("quantity: ", self.quantity)
+        print("price: ", self.price)
+
+
+class movie:
+    def __init__(self, name, director, language, release_year):
+        self.name = name
+        self.director = director
+        self.language = language
+        self.release_year = release_year
+
+    def display(self):
+        print("movie name: ", self.name)
+        print("director: ", self.director)
+        print("language: ", self.language)
+        print("release_year: ", self.release_year)
+
+object = laptop("lenovo", "i5", "24gb", "512gb")
+object.display()
+
+object = product("123", "laptop", "5", "80000")
+object.display()
+
+m1 = movie("leo", "lokesh kanagaraj", "tamil", 2023)
+m1.display()
+
+
+class Rectangle:
+    def __init__(self,length,breadth):
+        self.length = length
+        self.breadth = breadth
+
+    def display(self):
+        print("length: ",self.length)
+        print("breadth: ",self.breadth)
+        area = self.length * self.breadth
+        print("area: ",area)
+
+r1 = Rectangle(10,20)
+r1.display()
