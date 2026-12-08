@@ -1,0 +1,56 @@
+#exception hondling
+students = ["sakthi", "kevin", "sriram", "rithick", "sabesan"]
+
+try:
+    index = int(input("Enter index number: "))
+    print("Student Name:", students[index])
+
+except IndexError:
+    print("Error: Invalid index!")
+
+except ValueError:
+    print("Error: Please enter a valid number!")
+
+#file handling
+name = input("Enter student name: ")
+age = input("Enter student age: ")
+course = input("Enter course: ")
+
+file = open("student.txt", "w")
+file.write("Name: " + name + "\n")
+file.write("Age: " + age + "\n")
+file.write("Course: " + course + "\n")
+file.close()
+
+file = open("student.txt", "r")
+print("\nStudent Details:")
+print(file.read())
+file.close()
+
+#file handling-multiple lines
+sentences = [
+    "Python is easy to learn.",
+    "Python is a programming language.",
+    "I am learning Python.",
+    "Python is useful.",
+    "I like programming."
+]
+
+file = open("notes.txt", "w")
+
+for sentence in sentences:
+    file.write(sentence + "\n")
+
+file.close()
+
+file = open("notes.txt", "r")
+
+print("File Contents:")
+print(file.read())
+
+file.seek(0)
+lines = file.readlines()
+
+print("Total Number of Lines:", len(lines))
+
+file.close()
