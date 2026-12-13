@@ -1,0 +1,68 @@
+import pandas as pd
+
+# 1. Load the CSV file
+df = pd.read_csv("employee_data.csv")
+print("Complete Dataset:")
+print(df)
+
+# 2. First 5 and Last 3 Records
+print("\nFirst 5 Records:")
+print(df.head())
+
+print("\nLast 3 Records:")
+print(df.tail(3))
+
+# 3. First 7 Records
+print("\nFirst 7 Records:")
+print(df.head(7))
+
+# 4. Identify Missing Values
+print("\nMissing Values:")
+print(df.isnull())
+
+# 5. Count Missing Values in Each Column
+print("\nMissing Values Count:")
+print(df.isnull().sum())
+
+# 6. Replace Missing Age with 25
+df_age = df.copy()
+df_age["Age"] = df_age["Age"].fillna(25)
+print("\nAge Missing Values Replaced with 25:")
+print(df_age)
+
+# 7. Replace Missing Salary with Average
+df_salary = df.copy()
+df_salary["Salary"] = df_salary["Salary"].fillna(
+    df_salary["Salary"].mean()
+)
+print("\nSalary Replaced with Average:")
+print(df_salary)
+
+# 8. Remove Rows with Missing Values
+df_rows = df.dropna()
+print("\nRows After Removing Missing Values:")
+print(df_rows)
+
+# 9. Remove Columns with Missing Values
+df_columns = df.dropna(axis=1)
+print("\nColumns After Removing Missing Values:")
+print(df_columns)
+
+# 10. Fill Age with Median and Salary with Mean
+df_cleaned = df.copy()
+
+df_cleaned["Age"] = df_cleaned["Age"].fillna(
+    df_cleaned["Age"].median()
+)
+
+df_cleaned["Salary"] = df_cleaned["Salary"].fillna(
+    df_cleaned["Salary"].mean()
+)
+
+# Save Cleaned Dataset
+df_cleaned.to_csv("cleaned_employee_data.csv", index=False)
+
+print("\nFinal Cleaned Dataset:")
+print(df_cleaned)
+
+print("\nCleaned CSV File Saved Successfully!")
